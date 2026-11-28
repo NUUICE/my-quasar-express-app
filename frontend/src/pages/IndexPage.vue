@@ -34,6 +34,20 @@
         </q-list>
       </q-card-section>
     </q-card>
+
+    <q-card class="q-mt-md">
+      <q-card-section>
+        <div class="text-h6">Docker Quick Reference</div>
+        <q-list bordered separator class="q-mt-sm">
+          <q-item v-for="(cmd, index) in dockerCommands" :key="index">
+            <q-item-section>
+              <q-item-label class="text-weight-bold">{{ cmd.command }}</q-item-label>
+              <q-item-label caption>{{ cmd.description }}</q-item-label>
+            </q-item-section>
+          </q-item>
+        </q-list>
+      </q-card-section>
+    </q-card>
   </q-page>
 </template>
 
@@ -77,6 +91,33 @@ const dockerItems = [
   {
     title: 'Network',
     detail: 'ให้บริการใน Docker ติดต่อกันได้ เช่น Nginx ส่งต่อคำขอไปยัง Express',
+  },
+]
+
+const dockerCommands = [
+  {
+    command: 'docker build -t my-quasar-frontend:latest -f frontend/Dockerfile ./frontend',
+    description: 'ใช้เมื่อต้องการสร้าง image ใหม่จาก Dockerfile เช่น หลังแก้โค้ดแล้วอยากให้ image อัปเดต',
+  },
+  {
+    command: 'docker run -d -p 8080:80 --name my-quasar-frontend-container my-quasar-frontend:latest',
+    description: 'ใช้เมื่อต้องการสร้างและรัน container จาก image แล้วเปิดเว็บที่ localhost:8080',
+  },
+  {
+    command: 'docker ps',
+    description: 'ใช้เมื่อต้องการดูรายการ container ที่กำลังรันอยู่ ว่าพอร์ตและสถานะเป็นอย่างไร',
+  },
+  {
+    command: 'docker stop my-quasar-frontend-container',
+    description: 'ใช้เมื่อต้องการหยุด container ที่รันอยู่ เช่น ก่อนลบหรือก่อนสร้างใหม่ด้วยชื่อเดิม',
+  },
+  {
+    command: 'docker compose up -d --build',
+    description: 'ใช้เมื่อต้องการ build และรันทุกบริการใน docker-compose.yml แบบเบื้องหลัง',
+  },
+  {
+    command: 'docker compose down',
+    description: 'ใช้เมื่อทำงานเสร็จแล้ว ต้องการหยุดและลบ container ที่ Compose สร้างไว้',
   },
 ]
 </script>
