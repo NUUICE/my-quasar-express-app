@@ -1,4 +1,3 @@
-```vue
 <template>
   <q-page padding>
     <div class="text-h4 q-mb-md">
@@ -81,42 +80,3 @@ const dockerItems = [
   },
 ]
 </script>
-```
-
-ทดสอบหน้าเดโม แล้วกด `Ctrl+C` เมื่อเห็นหัวข้อ **Version Control + Docker Demo (Quasar)**
-
-```bash
-npm --prefix frontend run dev
-```
-
-```bash
-git status --short
-git add frontend/src/pages/IndexPage.vue
-git diff --cached
-git commit -m "feat: add Git and Docker demo page"
-```
-
-หากเชื่อมกับ GitHub แล้ว ให้ push branch จากนั้นเปิด Pull Request จาก `feature/quasar-demo` ไปยัง `main` ตรวจการเปลี่ยนแปลงและ merge เมื่อพร้อม
-
-```bash
-git push -u origin feature/quasar-demo
-```
-
-## 3. เขียน Dockerfile แบบ Multi-stage
-
-ไฟล์แนบมี `frontend/Dockerfile` อยู่แล้ว ตัวอย่างนี้ใช้ลำดับเดียวกัน โดยคัดลอกซอร์สก่อนติดตั้ง dependencies เพราะ `npm ci` เรียก `postinstall` ซึ่งรัน `quasar prepare` ในโปรเจกต์แนบ ขั้นแรกใช้ Node.js build SPA ไปที่ `dist/spa/` ขั้นที่สองคัดลอกเฉพาะผลลัพธ์ไปยัง Nginx
-
-```dockerfile
-FROM node:20-alpine AS builder
-
-WORKDIR /app
-COPY . .
-RUN npm ci --legacy-peer-deps
-RUN npm run build
-
-FROM nginx:1.27-alpine
-
-COPY --from=builder /app/dist/spa/ /usr/share/nginx/html/
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
-```
